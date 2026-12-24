@@ -107,7 +107,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:72px;position:rela
 
 .doc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .doc .photo{background:linear-gradient(160deg,#cfe0ff,#f1f6fe);border-radius:24px;aspect-ratio:4/4.3;display:grid;place-items:end center;overflow:hidden}
-.doc .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.doc .photo svg{width:78%;height:auto}
 .vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .vals div{background:var(--alt);border-radius:14px;padding:16px}
 .vals b{display:block;color:var(--blue)}
@@ -278,7 +278,19 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-block:18px;font
 
 <section class="band" id="doctor"><div class="wrap doc">
   <div class="photo">
-    <img src="doctor.jpg" width="960" height="1032" loading="lazy" alt="Dr. Ali Carrillo, con bata blanca, en su escritorio">
+    <svg viewBox="0 0 300 330" role="img" aria-label="Ilustración de un médico con bata y estetoscopio">
+      <path d="M40 330c0-80 45-120 110-120s110 40 110 120z" fill="#fff"/>
+      <path d="M122 212l28 50 28-50z" fill="#1559d6"/>
+      <path d="M150 262v68" stroke="#dce8ff" stroke-width="3"/>
+      <path d="M100 226c-10 40-2 70 18 80" fill="none" stroke="#0b2a66" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="120" cy="308" r="10" fill="#12a79d" stroke="#0b2a66" stroke-width="4"/>
+      <rect x="130" y="176" width="40" height="44" rx="12" fill="#c98d6a"/>
+      <ellipse cx="150" cy="120" rx="52" ry="60" fill="#d9a07c"/>
+      <path d="M98 112c0-44 22-66 54-66 30 0 52 22 52 60-14-20-34-30-60-28-20 2-34 14-46 34z" fill="#2b2320"/>
+      <circle cx="131" cy="124" r="4.5" fill="#2b2320"/><circle cx="169" cy="124" r="4.5" fill="#2b2320"/>
+      <path d="M138 152c8 6 16 6 24 0" fill="none" stroke="#8a4f3a" stroke-width="4" stroke-linecap="round"/>
+      <rect x="196" y="252" width="40" height="12" rx="3" fill="#dce8ff"/>
+    </svg>
   </div>
   <div>
     <h2>Dr. Ali Carrillo</h2>
