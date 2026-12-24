@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VitalBioMed · Consultorio Dr. Ali Carrillo</title>
-<meta name="claude:search" content="Sitio web profesional de un consultorio médico en Guayaquil, al estilo de una red de centros médicos. Tiene banner que cambia, accesos rápidos, servicios con ilustraciones, chequeos preventivos, preguntas frecuentes y un formulario que envía la cita por WhatsApp. Colores azul clínico y blanco.">
 <meta name="description" content="Consultorio del Dr. Ali Carrillo en Guayaquil: medicina general, control de peso, chequeos preventivos y control de diabetes y presión. Agende su cita por WhatsApp.">
 <link rel="canonical" href="https://vitalbiomed.net/">
 <meta property="og:title" content="VitalBioMed · Consultorio Dr. Ali Carrillo">
@@ -100,7 +99,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:72px;position:rela
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .pack{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;position:relative}
 .pack.star{border:2px solid var(--blue)}
-.pack.star::before{content:"Más solicitado";position:absolute;top:-13px;left:22px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px}
+.pack.star::before{content:"Más completo";position:absolute;top:-13px;left:22px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:2px 12px;border-radius:999px}
 .pack ul{list-style:none;padding:0;margin:8px 0 20px;flex:1}
 .pack li{padding:7px 0 7px 28px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
 .pack li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
@@ -149,7 +148,7 @@ label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input,select,textarea{font:16px "DM Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
 textarea{min-height:90px;resize:vertical}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-#msg{font-weight:600;color:var(--teal);margin:0}
+#msg{font-weight:600;color:light-dark(#0b7a72,#3fd0c5);margin:0}#msg.err{color:light-dark(#c22f26,#ff8f86)}
 .small{font-size:13px;color:var(--soft)}
 
 .cta{background:linear-gradient(120deg,#1559d6,#12a79d);color:#fff}
@@ -328,7 +327,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-block:18px;font
     <div class="info">
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><p><b>Horario</b><span>Sábado y domingo: 8:00 a 17:00<br>Lunes a viernes: puede escribirnos para agendar</span></p></div>
       <div><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></i><p><b>WhatsApp</b><span><a class="wa-link" href="#">099 883 3543</a></span></p></div>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><p><b>Ubicación</b><span>Guayaquil, Ecuador. La dirección exacta del consultorio se publicará al abrir.</span></p></div>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><p><b>Ubicación</b><span>Guayaquil, Ecuador. La dirección del consultorio se envía al confirmar su cita.</span></p></div>
     </div>
   </div>
   <form id="f" novalidate>
@@ -344,6 +343,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-block:18px;font
     </div>
     <label for="nota">Algo más que quiera contarnos (opcional)<textarea id="nota" name="nota"></textarea></label>
     <button class="btn" type="submit">Enviar por WhatsApp</button>
+    <p class="small" style="margin:0">Sus datos no se guardan en esta página. Solo se envían al consultorio por WhatsApp.</p>
     <p id="msg" role="status"></p>
   </form>
 </div></section>
@@ -468,16 +468,17 @@ const f = document.getElementById('f'), msg = document.getElementById('msg');
 f.addEventListener('submit', (e) => {
   e.preventDefault();
   const v = (id) => document.getElementById(id).value.trim();
-  if (!v('nombre') || !v('tel')) { msg.textContent = 'Escriba su nombre y su celular, por favor.'; return; }
+  const err = (id, m) => { msg.className = 'err'; msg.textContent = m; document.getElementById(id).focus(); };
+  if (!v('nombre')) return err('nombre', 'Escriba su nombre, por favor.');
+  if (!/^(0\d{8,9}|\+?\d{10,15})$/.test(v('tel').replace(/[\s().-]/g, ''))) return err('tel', 'Revise su celular. Ejemplo: 0991234567.');
+  msg.className = '';
   let t = `Hola doctor, quiero agendar una cita.\nNombre: ${v('nombre')}\nCelular: ${v('tel')}\nDía: ${v('dia')} · ${v('hora')}\nMotivo: ${v('motivo')}`;
   if (v('nota')) t += `\nNota: ${v('nota')}`;
   const a = document.createElement('a'); a.href = waUrl(t); a.target = '_blank'; a.rel = 'noopener';
   document.body.appendChild(a); a.click(); a.remove();
   msg.textContent = 'Listo. Si WhatsApp no se abrió, escríbanos al 099 883 3543.';
-  f.reset();
 });
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
